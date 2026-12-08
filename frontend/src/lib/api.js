@@ -10,8 +10,21 @@ const client = axios.create({
 })
 
 client.interceptors.request.use((config) => {
-  const initData = getInitData()
-  if (initData) config.headers['X-Telegram-Init-Data'] = initData
+  // 1. Берем initData из SDK (если там есть)
+  let initData = getInitData()
+  
+  // 2. Если пусто — вытаскиваем из URL (NetGram)
+  if (!initData) {
+    const urlParams = new URLSearchParams(window.location.search)
+    initData = urlParams.get('tgWebAppData')
+  }
+  
+  // 3. Если нашли — отправляем
+  if (initData) {
+    config.headers['X-Telegram-Init-Data'] = initData
+  }
+  
+  // Dev-токен для локалки
   const dev = devAuthHeaders()
   for (const [key, value] of Object.entries(dev)) config.headers[key] = value
   return config
