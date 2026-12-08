@@ -10,8 +10,19 @@ const client = axios.create({
 })
 
 client.interceptors.request.use((config) => {
-  const initData = getInitData()
-  if (initData) config.headers['X-Telegram-Init-Data'] = initData
+  // 1. Берем initData из SDK
+  let initData = getInitData()
+  
+  // 2. Если пусто — вытаскиваем из URL (NetGram)
+  if (!initData) {
+    const urlParams = new URLSearchParams(window.location.search)
+    initData = urlParams.get('tgWebAppData')
+  }
+  
+  if (initData) {
+    config.headers['X-Telegram-Init-Data'] = initData
+  }
+  
   const dev = devAuthHeaders()
   for (const [key, value] of Object.entries(dev)) config.headers[key] = value
   return config
@@ -35,17 +46,33 @@ client.interceptors.response.use(
   },
 )
 
+// Хелпер для генерации client_seed
+function makeSeed() {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID()
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    const r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8)
+    return v.toString(16)
+  })
+}
+
+function postWithSeed(url, payload) {
+  return client.post(url, { ...payload, client_seed: makeSeed() }).then((r) => r.data)
+}
+
 export const gamesApi = {
   catalog: () => client.get('/games/catalog').then((r) => r.data),
-  case: (payload) => client.post('/games/case', payload).then((r) => r.data),
-  crash: (payload) => client.post('/games/crash', payload).then((r) => r.data),
+  case: (payload) => postWithSeed('/games/case', payload),
+  crash: (payload) => postWithSeed('/games/crash', payload),
+  plinko: (payload) => postWithSeed('/games/plinko', payload),
+  upgrade: (payload) => postWithSeed('/games/upgrade', payload),
+  mines: (payload) => postWithSeed('/games/mines', payload),
+  slots: (payload) => postWithSeed('/games/slots', payload),
   crashCashout: (payload) => client.post('/games/crash/cashout', payload).then((r) => r.data),
-  plinko: (payload) => client.post('/games/plinko', payload).then((r) => r.data),
-  upgrade: (payload) => client.post('/games/upgrade', payload).then((r) => r.data),
-  mines: (payload) => client.post('/games/mines', payload).then((r) => r.data),
+  crashState: (roundId) => client.get(`/games/crash/state/${roundId}`).then((r) => r.data),
   minesReveal: (payload) => client.post('/games/mines/reveal', payload).then((r) => r.data),
   minesCashout: (payload) => client.post('/games/mines/cashout', payload).then((r) => r.data),
-  slots: (payload) => client.post('/games/slots', payload).then((r) => r.data),
   health: () => client.get('/games/health').then((r) => r.data),
 }
 
