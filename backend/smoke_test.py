@@ -164,7 +164,7 @@ def run(client: TestClient) -> None:
     cases = catalog.json()["cases"]
     check(len(cases) == 7, "case count mismatch")
     check([entry["price"] for entry in cases] == [160, 160, 180, 250, 300, 500, 1000], "case prices mismatch")
-    check(len(catalog.json()["gifts"]) == 18, "gift catalogue mismatch")
+    check(len(catalog.json()["gifts"]) == 32, "gift catalogue mismatch")
     chances = {p["name"]: p["chance"] for p in cases[0]["prizes"]}
     check(
         chances == {"bunny-anim-d6GrZl2p": 0.7, "diamonds-animation-H5_uiRtF": 0.3},

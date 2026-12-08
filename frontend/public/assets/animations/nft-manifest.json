@@ -1,0 +1,100 @@
+[
+ {
+  "gift": "Diamond Ring",
+  "model": "Graffiti",
+  "rarity": 0.5,
+  "file": "nft-diamond-ring-graffiti.json",
+  "bytes": 164337
+ },
+ {
+  "gift": "Money Pot",
+  "model": "Skibidi Toilet",
+  "rarity": 0.1,
+  "file": "nft-money-pot-skibidi-toilet.json",
+  "bytes": 365696
+ },
+ {
+  "gift": "Genie Lamp",
+  "model": "Aladdin",
+  "rarity": 0.2,
+  "file": "nft-genie-lamp-aladdin.json",
+  "bytes": 431870
+ },
+ {
+  "gift": "Crystal Ball",
+  "model": "The Seeker",
+  "rarity": 0.5,
+  "file": "nft-crystal-ball-the-seeker.json",
+  "bytes": 479125
+ },
+ {
+  "gift": "Heroic Helmet",
+  "model": "Dynamo",
+  "rarity": 1,
+  "file": "nft-heroic-helmet-dynamo.json",
+  "bytes": 293801
+ },
+ {
+  "gift": "Light Sword",
+  "model": "Wrath of Vader",
+  "rarity": 0.1,
+  "file": "nft-light-sword-wrath-of-vader.json",
+  "bytes": 134083
+ },
+ {
+  "gift": "Lunar Snake",
+  "model": "Hot Cherry",
+  "rarity": 0.3,
+  "file": "nft-lunar-snake-hot-cherry.json",
+  "bytes": 743491
+ },
+ {
+  "gift": "Restless Jar",
+  "model": "Gift Holder",
+  "rarity": 0.5,
+  "file": "nft-restless-jar-gift-holder.json",
+  "bytes": 315883
+ },
+ {
+  "gift": "Magic Potion",
+  "model": "Deep Freeze",
+  "rarity": 1,
+  "file": "nft-magic-potion-deep-freeze.json",
+  "bytes": 460436
+ },
+ {
+  "gift": "Jelly Bunny",
+  "model": "Sticky Red",
+  "rarity": 0.5,
+  "file": "nft-jelly-bunny-sticky-red.json",
+  "bytes": 231936
+ },
+ {
+  "gift": "Plush Pepe",
+  "model": "Ninja Mike",
+  "rarity": 1,
+  "file": "nft-plush-pepe-ninja-mike.json",
+  "bytes": 220841
+ },
+ {
+  "gift": "Stellar Rocket",
+  "model": "Mission Uranus",
+  "rarity": 0.5,
+  "file": "nft-stellar-rocket-mission-uranus.json",
+  "bytes": 413776
+ },
+ {
+  "gift": "Vintage Cigar",
+  "model": "Spectral Smoke",
+  "rarity": 0.3,
+  "file": "nft-vintage-cigar-spectral-smoke.json",
+  "bytes": 180677
+ },
+ {
+  "gift": "Hypno Lollipop",
+  "model": "Reward",
+  "rarity": 0.5,
+  "file": "nft-hypno-lollipop-reward.json",
+  "bytes": 81860
+ }
+]
